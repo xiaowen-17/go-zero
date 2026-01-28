@@ -33,6 +33,7 @@ func getCluster(r *Redis) (*red.ClusterClient, error) {
 			MaxRetries:   maxRetries,
 			MinIdleConns: idleConns,
 			TLSConfig:    tlsConfig,
+			Protocol:     r.Protocol,
 		})
 
 		hooks := append([]red.Hook{defaultDurationHook, breakerHook{

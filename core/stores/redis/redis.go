@@ -53,13 +53,14 @@ type (
 
 	// Redis defines a redis node/cluster. It is thread-safe.
 	Redis struct {
-		Addr  string
-		Type  string
-		User  string
-		Pass  string
-		tls   bool
-		brk   breaker.Breaker
-		hooks []red.Hook
+		Addr     string
+		Type     string
+		User     string
+		Pass     string
+		tls      bool
+		brk      breaker.Breaker
+		hooks    []red.Hook
+		Protocol int
 	}
 
 	// RedisNode interface represents a redis node.
@@ -134,6 +135,9 @@ func NewRedis(conf RedisConf, opts ...Option) (*Redis, error) {
 	}
 	if conf.Tls {
 		opts = append([]Option{WithTLS()}, opts...)
+	}
+	if conf.Protocol >= 2 {
+		opts = append([]Option{WithProtocol(conf.Protocol)}, opts...)
 	}
 
 	rds := newRedis(conf.Host, opts...)
@@ -2688,6 +2692,13 @@ func WithTLS() Option {
 func WithUser(user string) Option {
 	return func(r *Redis) {
 		r.User = user
+	}
+}
+
+// WithProtocol customizes the given Redis with protocol.
+func WithProtocol(protocol int) Option {
+	return func(r *Redis) {
+		r.Protocol = protocol
 	}
 }
 

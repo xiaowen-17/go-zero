@@ -37,6 +37,7 @@ func getClient(r *Redis) (*red.Client, error) {
 			MaxRetries:   maxRetries,
 			MinIdleConns: idleConns,
 			TLSConfig:    tlsConfig,
+			Protocol:     r.Protocol,
 		})
 
 		hooks := append([]red.Hook{defaultDurationHook, breakerHook{
