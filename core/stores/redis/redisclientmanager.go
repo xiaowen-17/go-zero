@@ -30,14 +30,15 @@ func getClient(r *Redis) (*red.Client, error) {
 			}
 		}
 		store := red.NewClient(&red.Options{
-			Addr:         r.Addr,
-			Username:     r.User,
-			Password:     r.Pass,
-			DB:           defaultDatabase,
-			MaxRetries:   maxRetries,
-			MinIdleConns: idleConns,
-			TLSConfig:    tlsConfig,
-			Protocol:     r.Protocol,
+			Addr:            r.Addr,
+			Username:        r.User,
+			Password:        r.Pass,
+			DB:              defaultDatabase,
+			MaxRetries:      maxRetries,
+			MinIdleConns:    idleConns,
+			TLSConfig:       tlsConfig,
+			Protocol:        r.Protocol,
+			DisableIdentity: true,
 		})
 
 		hooks := append([]red.Hook{defaultDurationHook, breakerHook{

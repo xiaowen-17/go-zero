@@ -27,13 +27,14 @@ func getCluster(r *Redis) (*red.ClusterClient, error) {
 			}
 		}
 		store := red.NewClusterClient(&red.ClusterOptions{
-			Addrs:        splitClusterAddrs(r.Addr),
-			Username:     r.User,
-			Password:     r.Pass,
-			MaxRetries:   maxRetries,
-			MinIdleConns: idleConns,
-			TLSConfig:    tlsConfig,
-			Protocol:     r.Protocol,
+			Addrs:           splitClusterAddrs(r.Addr),
+			Username:        r.User,
+			Password:        r.Pass,
+			MaxRetries:      maxRetries,
+			MinIdleConns:    idleConns,
+			TLSConfig:       tlsConfig,
+			Protocol:        r.Protocol,
+			DisableIdentity: true,
 		})
 
 		hooks := append([]red.Hook{defaultDurationHook, breakerHook{
